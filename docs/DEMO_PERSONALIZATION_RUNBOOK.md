@@ -22,7 +22,7 @@ Expected UI states:
 - `jazzlistener`: `Personalized picks`, Jazz-dominant results, wishlist count 2;
 - `rockcollector`: `Personalized picks`, Rock-dominant results, wishlist count 2;
 - `soulseeker`: `Personalized picks`, Soul-dominant results, wishlist count 2;
-- all showcase accounts: `personalized-hybrid-v1`, known signal items absent, server-owned reasons visible;
+- all showcase accounts: `weighted-hybrid-v2`, visible `Course method: Item-Based Collaborative Filtering + Weighted Hybrid`, known signal items absent, server-owned reasons visible;
 - `Not interested`: `Removed from recommendations.` plus focused `Undo`;
 - `Already own`: neutral ownership confirmation plus focused `Undo`;
 - tracking opt-out: passive analytics and recommendation logging off, direct account actions still available;

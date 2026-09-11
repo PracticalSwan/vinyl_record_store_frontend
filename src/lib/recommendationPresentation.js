@@ -45,3 +45,13 @@ const DEFAULT_PRESENTATION = {
 export function recommendationPresentation(mode) {
   return MODE_PRESENTATION[mode] || DEFAULT_PRESENTATION;
 }
+
+export function recommendationMethodLabel(mode, algorithmVersion) {
+  if (mode === 'personalized-hybrid' && algorithmVersion === 'weighted-hybrid-v2') {
+    return 'Course method: Item-Based Collaborative Filtering + Weighted Hybrid';
+  }
+  if (mode === 'item-collaborative' && algorithmVersion === 'item-cf-v1') {
+    return 'Course method: Item-Based Collaborative Filtering';
+  }
+  return null;
+}

@@ -49,6 +49,7 @@ export default defineConfig({
         PERS_NEGATIVE_FEEDBACK: persProfileFlag,
         PERS_BEHAVIORAL_RANKING: persIntegrationFlag,
         PERS_POPULARITY: persIntegrationFlag,
+        PERS_ITEM_CF: persIntegrationFlag,
         PERS_HYBRID: persIntegrationFlag,
       },
       url: 'http://localhost:3000/api/health',

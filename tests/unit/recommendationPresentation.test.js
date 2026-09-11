@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { recommendationPresentation } from '../../src/lib/recommendationPresentation';
+import {
+  recommendationMethodLabel,
+  recommendationPresentation,
+} from '../../src/lib/recommendationPresentation';
 
 describe('recommendation presentation', () => {
   it.each([
@@ -28,6 +31,16 @@ describe('recommendation presentation', () => {
       const presentation = recommendationPresentation(mode);
       expect(`${presentation.homeLabel} ${presentation.pageLabel} ${presentation.intro}`).not.toMatch(forbidden);
     }
+  });
+
+  it('exposes the truthful professor-facing method only for versioned course algorithms', () => {
+    expect(recommendationMethodLabel('personalized-hybrid', 'weighted-hybrid-v2')).toBe(
+      'Course method: Item-Based Collaborative Filtering + Weighted Hybrid',
+    );
+    expect(recommendationMethodLabel('item-collaborative', 'item-cf-v1')).toBe(
+      'Course method: Item-Based Collaborative Filtering',
+    );
+    expect(recommendationMethodLabel('personalized-hybrid', 'personalized-hybrid-v1')).toBeNull();
   });
 
   it('uses a safe store-facing default for unknown modes', () => {

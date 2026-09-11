@@ -10,6 +10,7 @@ const INITIAL_RECOMMENDATIONS = {
   status: 'loading',
   error: null,
   mode: null,
+  algorithmVersion: null,
   profileSummary: [],
 };
 
@@ -37,6 +38,7 @@ const selectRecommendations = (response) => ({
   status: response.data.recommendations.length ? 'success' : 'empty',
   error: null,
   mode: response.data.mode,
+  algorithmVersion: response.data.algorithmVersion || null,
   profileSummary: response.data.profileSummary || [],
   requestId: response.data.requestId,
   recommendationLogged: response.data.recommendationLogged,
@@ -136,6 +138,7 @@ export function CatalogProvider({ children }) {
     recommendationStatus: recommendation.status,
     recommendationError: recommendation.error,
     recommendationMode: recommendation.mode,
+    recommendationAlgorithmVersion: recommendation.algorithmVersion,
     profileSummary: recommendation.profileSummary,
     recommendationRequestId: recommendation.requestId,
     recommendationLogged: recommendation.recommendationLogged,

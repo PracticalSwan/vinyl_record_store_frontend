@@ -224,7 +224,7 @@ describe('CatalogProvider recommendation identity', () => {
 
   it('preserves ordered reasons and complete server attribution for hybrid results', async () => {
     api.fetchMyRecommendations.mockResolvedValueOnce(response('Hybrid result', 'personalized-hybrid', {
-      algorithmVersion: 'personalized-hybrid-v1',
+      algorithmVersion: 'weighted-hybrid-v2',
       rank: 4,
       reasons: ['Matches your saved preferences.', 'Reflects records in your account.'],
     }));
@@ -243,7 +243,7 @@ describe('CatalogProvider recommendation identity', () => {
     );
     expect(JSON.parse(screen.getByLabelText('Recommendation attribution').textContent)).toEqual({
       requestId: 'request-hybrid-result',
-      algorithmVersion: 'personalized-hybrid-v1',
+      algorithmVersion: 'weighted-hybrid-v2',
       mode: 'personalized-hybrid',
       rank: 4,
       listId: 'request-hybrid-result:primary',

@@ -1,7 +1,10 @@
 import { ProductGrid, RecScroll, SkeletonGrid } from '../components/ProductGrid';
 import { IconAlert } from '../components/Icons';
 import { useCatalog } from '../context/useCatalog';
-import { recommendationPresentation } from '../lib/recommendationPresentation';
+import {
+  recommendationMethodLabel,
+  recommendationPresentation,
+} from '../lib/recommendationPresentation';
 
 function RecommendationResults({ recommendations, mode }) {
   const topPicks = recommendations.slice(0, 8);
@@ -65,6 +68,17 @@ export default function RecommendationsPage() {
             ? recommendationPresentation(catalog.recommendationMode).intro
             : 'Explore records selected for this list.'}
         </p>
+        {recommendationMethodLabel(
+          catalog.recommendationMode,
+          catalog.recommendationAlgorithmVersion,
+        ) && (
+          <p className="rec-page-intro" data-testid="recommendation-course-method">
+            {recommendationMethodLabel(
+              catalog.recommendationMode,
+              catalog.recommendationAlgorithmVersion,
+            )}
+          </p>
+        )}
         <RecommendationState
           status={catalog.recommendationStatus}
           error={catalog.recommendationError}

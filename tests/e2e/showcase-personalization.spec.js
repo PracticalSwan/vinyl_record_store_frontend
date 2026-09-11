@@ -30,7 +30,7 @@ test('showcase personas render role-aligned hybrid recommendations', async ({ pa
     const payload = (await response.json()).data;
     expect(payload).toMatchObject({
       mode: 'personalized-hybrid',
-      algorithmVersion: 'personalized-hybrid-v1',
+      algorithmVersion: 'weighted-hybrid-v2',
       recommendationLogged: false,
     });
 
@@ -51,6 +51,9 @@ test('showcase personas render role-aligned hybrid recommendations', async ({ pa
       ))[0]?.[0];
     expect(dominantGenre).toBe(fixture.personalization.preferences.favoriteGenres[0]);
     await expect(page.getByText('Personalized picks')).toBeVisible();
+    await expect(page.getByTestId('recommendation-course-method')).toHaveText(
+      'Course method: Item-Based Collaborative Filtering + Weighted Hybrid',
+    );
     await expect(page.getByRole('button', { name: 'Not interested' }).first()).toBeVisible();
     await expect(page.getByRole('button', { name: 'Already own' }).first()).toBeVisible();
 

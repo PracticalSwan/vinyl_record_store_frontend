@@ -296,9 +296,9 @@ test('PERS-09 full gates use durable behavior and true hybrid without off-surfac
     expect(response.status()).toBe(200);
     const payload = await response.json();
     expect(payload.data.mode).toBe('personalized-hybrid');
-    expect(payload.data.algorithmVersion).toBe('personalized-hybrid-v1');
+    expect(payload.data.algorithmVersion).toBe('weighted-hybrid-v2');
     expect(payload.data.recommendations.length).toBeGreaterThan(0);
-    expect(payload.data.recommendations.every((item) => item.algorithmVersion === 'personalized-hybrid-v1')).toBe(true);
+    expect(payload.data.recommendations.every((item) => item.algorithmVersion === 'weighted-hybrid-v2')).toBe(true);
     await expect(page.getByText('Personalized picks')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Not interested' }).first()).toBeVisible();
     await expect(page.getByRole('button', { name: 'Already own' }).first()).toBeVisible();

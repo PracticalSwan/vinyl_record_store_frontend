@@ -48,7 +48,7 @@ The frontend depends on the backend, so start the backend first.
 
 The app opens at `http://localhost:5173` and expects the backend at `http://localhost:3000`. If your backend runs elsewhere, set `VITE_API_BASE_URL` in `.env.local`.
 
-The current classroom procedure uses explicit MongoDB/v3 **Profile C: Showcase Hybrid** environment overrides. Visitors receive aggregate popularity, while the three protected Jazz/Rock/Soul personas demonstrate saved preferences, durable behavior, exact feedback, and `personalized-hybrid-v1`. Committed defaults remain unchanged; follow [`docs/DEMO_PERSONALIZATION_RUNBOOK.md`](docs/DEMO_PERSONALIZATION_RUNBOOK.md) and its canonical backend link for exact flags, seed state, startup, rollback, and claim boundaries.
+The current classroom procedure uses explicit MongoDB/v3 **Profile C: Professor-Compliant Hybrid** environment overrides. Visitors receive aggregate popularity, while the three protected Jazz/Rock/Soul personas demonstrate real `item-cf-v1` Item-Based Collaborative Filtering inside `weighted-hybrid-v2`, alongside saved preferences, durable behavior, and exact feedback. The Recommendations page displays the course method only when the backend confirms that exact version. Committed defaults remain unchanged; follow [`docs/DEMO_PERSONALIZATION_RUNBOOK.md`](docs/DEMO_PERSONALIZATION_RUNBOOK.md) and the backend professor-compliance guide for exact flags and claim boundaries.
 
 Dataset acquisition, staging, activation, and rollback are backend CLI operations. See [`docs/AMAZON_REVIEWS_DATA_INTEGRATION_PLAN.md`](docs/AMAZON_REVIEWS_DATA_INTEGRATION_PLAN.md) for the frontend behavior and the linked authoritative backend runbook.
 
