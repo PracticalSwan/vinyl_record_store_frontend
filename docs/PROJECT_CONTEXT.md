@@ -1,12 +1,14 @@
 # Frontend Project Context
 
+> **Completed November 2, 2026.** This repository preserves the course source. The former hosted demo and classroom database were retired.
+
 This is the frontend source of truth for the Vinyl Record Store Recommender System.
 
 ## Current State
 
 Groovehaus is an implemented Vite 8.1 and React 19.2.7 storefront. It loads the backend's active versioned catalog, nullable/provenance-aware product metadata, structured artwork, and recommendation results; restores signed-cookie authentication; persists authenticated customer state; sends privacy-controlled interaction events; exposes a role-gated administrator workspace with dataset status; and runs a client-only checkout summary through `VITE_API_BASE_URL`.
 
-Production is GitHub-linked Netlify at `https://groovehaus-store.netlify.app/`, built from the sole `master` branch. `VITE_API_BASE_URL=/` keeps browser requests same-origin and the Netlify redirect proxies `/api/*` to `https://groovehaus-api.netlify.app/`.
+The historical deployment used a GitHub-linked Netlify storefront and API. Both sites and the classroom database are retired; branch pushes do not restore them.
 
 ## Responsibilities
 

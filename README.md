@@ -1,5 +1,7 @@
 # Groovehaus — Vinyl Record Store Frontend
 
+> **Completed November 2, 2026.** This repository preserves the course source. The former hosted demo and classroom database were retired.
+
 Groovehaus is the customer-facing storefront for the **Vinyl Record Store Recommender System**, an academic project for CSX4207 (Decision Support and Recommender Systems) at Assumption University. It is a React single-page application for browsing a curated vinyl catalog and receiving explainable recommendations from the companion backend service.
 
 ## About
@@ -52,12 +54,11 @@ The current classroom procedure uses explicit MongoDB/v3 **Profile C: Professor-
 
 Dataset acquisition, staging, activation, and rollback are backend CLI operations. See [`docs/AMAZON_REVIEWS_DATA_INTEGRATION_PLAN.md`](docs/AMAZON_REVIEWS_DATA_INTEGRATION_PLAN.md) for the frontend behavior and the linked authoritative backend runbook.
 
-## Netlify production
+## Archival status
 
-The production storefront is `https://groovehaus-store.netlify.app/`, deployed as the GitHub-linked `groovehaus-store` Netlify project from the repository's sole `master` branch. `netlify.toml` builds the Vite app to `dist`, applies the SPA fallback, adds conservative security headers, and proxies `/api/*` to the companion `groovehaus-api` project before the SPA redirect.
+The course deliverable is complete. The Netlify storefront and API and the classroom MongoDB database were retired; the demo accounts are no longer available online. Deployment files are retained for historical reference. Rebuilding the MongoDB-backed demonstration requires separately provisioned services, credentials and approved source data.
 
-Set `VITE_API_BASE_URL=/` in production so browser requests stay same-origin through the Netlify proxy. Keep the frontend Profile C presentation flags aligned with the backend: `VITE_PERS_ME_ENDPOINT=true`, `VITE_PERS_PROFILE_DOMAIN=true`, `VITE_PERS_NEGATIVE_FEEDBACK=true`, and tracking enabled unless explicitly disabled for a privacy demonstration. Behavior, popularity, and hybrid selection remain backend-owned.
-Pushes to `master` trigger production builds. Generated `dist/`, `.netlify/`, Playwright output, and `.tmp-*` files are local residue and are not release artifacts.
+Use the local setup above to inspect the application with the companion API and its bundled seed catalog. This is an academic demonstration, not a live store or a validated recommendation-quality claim.
 
 ## Showcase accounts
 
